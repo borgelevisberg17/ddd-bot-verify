@@ -7,6 +7,7 @@ Comandos disponíveis:
 /start - Inicia o bot
 /help - Mostra esta ajuda
 /ddd [número] - Verifica um DDD (ex: /ddd 11)
+/uf [sigla] - Lista os DDDs de um estado (ex: /uf SP)
 
 Você também pode simplesmente enviar o número do DDD diretamente.
 

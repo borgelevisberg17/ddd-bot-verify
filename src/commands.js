@@ -67,4 +67,24 @@ async function handleDDDCheck(bot, msg, ddd) {
   }
 }
 
-module.exports = { handleStart, handleHelp, handleDDDCheck };
+/**
+ * Lista os DDDs de um estado (UF)
+ */
+async function handleUFCheck(bot, msg, uf) {
+    const upperUF = uf.toUpperCase();
+    const dddsInUf = Object.entries(config.dddDatabase)
+        .filter(([_, dddInfo]) => dddInfo.uf === upperUF);
+
+    if (dddsInUf.length > 0) {
+        const stateName = dddsInUf[0][1].state;
+        let response = `*DDDs de ${stateName} (${upperUF}):*\n\n`;
+        dddsInUf.forEach(([ddd, dddInfo]) => {
+            response += `*DDD ${ddd}*: ${dddInfo.region} - ${dddInfo.cities.join(', ')}\n`;
+        });
+        await sendMessageAndLog(bot, msg, response, 'uf_found', { parse_mode: 'Markdown' });
+    } else {
+        await sendMessageAndLog(bot, msg, `Nenhum DDD encontrado para a UF "${upperUF}". Verifique a sigla e tente novamente.`, 'uf_not_found');
+    }
+}
+
+module.exports = { handleStart, handleHelp, handleDDDCheck, handleUFCheck };

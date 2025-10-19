@@ -50,6 +50,20 @@ function setupHandlers(bot) {
     }
   });
 
+  // Manipular comando /uf
+  bot.onText(/\/uf\s*([a-zA-Z]{2})?/, async (msg, match) => {
+      try {
+          const uf = match[1];
+          if (uf) {
+              await commands.handleUFCheck(bot, msg, uf);
+          } else {
+              bot.sendMessage(msg.chat.id, 'Por favor, forneça a sigla de um estado (UF). Exemplo: /uf SP');
+          }
+      } catch (error) {
+          handleError(bot, msg, "/uf", error);
+      }
+  });
+
   // Manipular mensagens de texto (DDD direto)
   bot.on('message', async (msg) => {
     try {
